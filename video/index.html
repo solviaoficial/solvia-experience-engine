@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fale com o Kevyn | Solvia</title>
+<meta name="description" content="Uma IA que responde, tira dúvidas e agenda seus clientes no WhatsApp enquanto você descansa.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08101F">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="/video/kevyn-praia.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* CONFIGURAÇÃO: cole o ID do Pixel da Meta entre as aspas para ligar o rastreamento. */
+var META_PIXEL_ID = '';
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+</script>
+<style>
+:root{--ink:#08101F;--text:#0A0F1E;--soft:#4B5563;--sky:#E8EEF1;--line:#D5DEE3;--blue:#0099FF;--green:#00DB88;--wa:#25D366;--pad:20px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Inter,system-ui,sans-serif;color:var(--text);background:#fff}
+h1,h2,h3,.logo{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(29px,4.4vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding-inline:var(--pad)}
+section{padding-block:68px}
+.lead{color:var(--soft);margin-top:14px;max-width:56ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 26px;border-radius:14px;background:var(--wa);color:#062313;font-weight:600;font-size:18px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#3BE07A}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:23px;height:23px;flex:none;fill:currentColor}
+
+/* Topo */
+.hero{padding:0;background:var(--sky);position:relative}
+.photo{position:relative}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:375/338;object-fit:cover;object-position:50% 54%}
+.logo{position:absolute;top:14px;left:var(--pad);z-index:2;font-weight:900;font-size:21px;color:#fff;background:var(--ink);padding:7px 12px;border-radius:9px}
+.note{position:absolute;left:var(--pad);right:var(--pad);bottom:-36px;display:flex;align-items:center;gap:12px;max-width:350px;padding:10px 14px;background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(8,16,31,.2);font-size:14px;line-height:1.35}
+.note b{display:block;font-weight:600}
+.note span span{color:var(--soft)}
+.ico{width:36px;height:36px;border-radius:10px;background:var(--wa);display:grid;place-items:center;flex:none}
+.ico svg{width:21px;fill:#062313}
+.copy{padding:52px var(--pad) 40px}
+h1{font-size:clamp(26px,8vw,40px);font-weight:900}
+h1 span{display:block}
+.copy p{margin:10px 0 16px;color:#374151;max-width:46ch}
+.copy .btn{width:100%}
+
+/* Dor */
+.pain p.big{font:700 clamp(23px,3.4vw,36px)/1.3 Montserrat,sans-serif;letter-spacing:-.02em;max-width:25em}
+.pain p.big+p.big{margin-top:.8em}
+.pain .dim{color:#6B7280}
+
+/* Demonstração */
+.demo{background:var(--ink);color:#fff}
+.demo .lead{color:#B6C2D1}
+.tabs{display:flex;gap:8px;margin:28px 0 18px}
+.tabs button{flex:1;min-height:48px;padding:8px 6px;border:1px solid #34415A;border-radius:12px;background:none;color:#D5DEE9;font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.stage{display:grid}
+.panel{grid-area:1/1;display:flex;flex-direction:column;gap:18px}
+.js .panel:not(.on){visibility:hidden}
+.chat{flex:1;background:#E9E3DA;color:#111B21;border-radius:18px;overflow:hidden;font-size:15.5px;line-height:1.4}
+.chat header{background:#075E54;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.chat header b{font-weight:600}
+.msgs{padding:16px 14px 20px;display:flex;flex-direction:column;gap:9px}
+.m{max-width:85%;padding:8px 12px;border-radius:12px;background:#fff;align-self:flex-start}
+.m.ia{background:#D9FDD3;align-self:flex-end}
+.you{background:#fff;color:var(--text);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.4}
+.you b{display:block;font-weight:600}
+.sim{margin-top:14px;font-size:14px;color:#9FADBF}
+.anim .s{opacity:0;animation:in .35s ease-out forwards;animation-delay:calc(var(--i)*.75s)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Cases */
+.cases{display:grid;gap:22px;margin-top:34px;align-items:start}
+.case{min-width:0;border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:16px;padding:22px}
+.case .service{color:var(--soft);font-size:14px;margin-top:4px}
+.case .result{font:800 clamp(21px,3vw,25px)/1.2 Montserrat,system-ui,sans-serif;letter-spacing:-.025em;margin-top:18px}
+.case blockquote{margin:12px 0 16px;border-left:2px solid var(--wa);padding-left:12px;color:var(--soft);font-size:15px}
+.case details{border-bottom:0;border-top:1px solid var(--line)}
+.case summary{color:#005C9C;font-size:15px;padding:12px 0 0;min-height:44px;align-items:center}
+.case img{display:block;width:100%;max-width:440px;height:auto;margin:10px auto 0;border:1px solid var(--line);border-radius:10px}
+
+/* Passos */
+.how{background:var(--sky)}
+.steps{list-style:none;padding:0;margin-top:30px;display:grid;gap:26px}
+.steps li{display:grid;grid-template-columns:42px 1fr;gap:14px}
+.steps i{font:900 34px/1 Montserrat,sans-serif;color:#0070CC}
+.steps p{color:#374151;margin-top:5px}
+
+/* Dúvidas */
+.faq{display:grid;gap:26px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:#0070CC}
+details[open] summary::after{content:"–"}
+details p{padding:0 30px 20px 0;color:var(--soft)}
+
+/* Final */
+.end{background:var(--ink);color:#fff}
+.end p{color:#B6C2D1;margin:14px 0 26px;max-width:46ch}
+.end .btn{width:100%}
+footer{background:var(--ink);color:#9FADBF;font-size:14px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid #26324A;padding-top:22px}
+
+.bar{position:fixed;inset:auto 0 0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.bar.on{transform:none;visibility:visible}
+.bar .btn{width:100%;min-height:52px}
+
+@media(min-width:700px){
+  section{padding-block:104px}
+  .hero{padding:0}
+  .hero .grid{max-width:1080px;margin:auto;padding:44px var(--pad) 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .photo{order:2}
+  .photo img{aspect-ratio:auto;height:min(70vh,560px);border-radius:24px;object-position:50% 40%}
+  .logo{top:28px;left:max(var(--pad),calc(50% - 520px))}
+  .note{left:-36px;right:auto;width:330px;bottom:30px}
+  .copy{padding:50px 0 0}
+  h1{font-size:clamp(44px,5.2vw,62px)}
+  .copy p{font-size:19px;margin:20px 0 30px}
+  .copy .btn,.end .btn{width:auto}
+  .demo .wrap{display:grid;grid-template-columns:.85fr 1fr;gap:64px;align-items:center}
+  .cases{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,1fr);gap:36px}
+  .steps li{grid-template-columns:1fr}
+  .faq{grid-template-columns:.7fr 1fr;gap:64px}
+  .bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.anim .s{animation:none;opacity:1}.bar{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.06.9.9-2.98-.2-.3a8.2 8.2 0 1 1 6.86 3.71Zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.22-.08-.39-.13-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43l-.76-1.82c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.74 2.65 4.2 3.72 1.57.67 2.18.73 2.96.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol></svg>
+
+<main>
+<section class="hero">
+  <div class="logo">Solvia</div>
+  <div class="grid">
+    <div class="photo">
+      <picture><source srcset="/video/kevyn-praia.webp" type="image/webp"><img src="/video/kevyn-praia.jpg" width="900" height="1125" alt="Kevyn, fundador da Solvia, na praia" fetchpriority="high"></picture>
+      <div class="note"><span class="ico"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><b>Novo agendamento confirmado</b><span>A IA já respondeu. Pode continuar aí.</span></span></div>
+    </div>
+    <div class="copy">
+      <h1><span>Sua cabeça na praia.</span> <span>Seu WhatsApp atendendo.</span></h1>
+      <p>Eu monto uma IA que responde e agenda seus clientes. O protótipo sai em 48h, e você vê funcionando antes de pagar.</p>
+      <a class="btn" data-wa="topo" href="https://wa.me/5511918560216"><svg aria-hidden="true"><use href="#wa"/></svg>Chamar o Kevyn</a>
+    </div>
+  </div>
+</section>
+
+<section class="pain"><div class="wrap">
+  <p class="big">Você sai do trabalho, mas o WhatsApp vai junto. Tem cliente no almoço de domingo, no meio do filme, no pé da areia.</p>
+  <p class="big dim">Se você responde, não descansa. Se não responde, ele chama outro.</p>
+</div></section>
+
+<section class="demo" id="demo"><div class="wrap">
+  <div>
+    <h2>Sábado, 15h12. Você está no mar.</h2>
+    <p class="lead">Veja o que acontece no seu WhatsApp enquanto isso.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist" aria-label="Exemplos de atendimento">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true">Agendamento</button>
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Venda</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Contrato</button>
+    </div>
+    <div class="stage">
+      <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+        <div class="chat"><header><b>Cliente novo</b><span>sábado, 15h12</span></header><div class="msgs">
+          <div class="m s">Oi! Tem horário essa semana?</div>
+          <div class="m ia s">Oi! Tenho sim. Sou a assistente virtual daqui. É sua primeira vez com a gente?</div>
+          <div class="m s">É sim</div>
+          <div class="m ia s">Boa! Tenho terça às 10h ou quinta às 14h30. Qual fica melhor?</div>
+          <div class="m s">Quinta</div>
+          <div class="m ia s">Marcado: quinta, 14h30. Te lembro um dia antes.</div>
+        </div></div>
+        <div class="you s"><span class="ico"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><b>O que chega para você</b>Novo agendamento: quinta, 14h30.</span></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div class="chat"><header><b>Cliente novo</b><span>sábado, 15h12</span></header><div class="msgs">
+          <div class="m s">Ainda tem o tênis preto no 41?</div>
+          <div class="m ia s">Tem sim! Sou a assistente virtual da loja. Sai por R$ 289. Quer que entregue ou prefere retirar?</div>
+          <div class="m s">Entrega</div>
+          <div class="m ia s">Fechado. Aqui está o link de pagamento. Assim que cair, separo seu pedido.</div>
+          <div class="m s">Paguei!</div>
+          <div class="m ia s">Pagamento confirmado. Te mando o rastreio por aqui.</div>
+        </div></div>
+        <div class="you s"><span class="ico"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><b>O que chega para você</b>Venda paga: R$ 289. Pedido para separar.</span></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+        <div class="chat"><header><b>Cliente novo</b><span>sábado, 15h12</span></header><div class="msgs">
+          <div class="m s">Quero contratar o plano mensal. Como faço?</div>
+          <div class="m ia s">Que bom! Sou a assistente virtual da empresa. É para quantas pessoas?</div>
+          <div class="m s">Somos em 12</div>
+          <div class="m ia s">O plano Equipe atende vocês. Posso preparar o contrato com os dados da empresa?</div>
+          <div class="m s">Pode, vou mandar</div>
+          <div class="m ia s">Recebi tudo. O contrato vai para aprovação e chega aqui para você assinar.</div>
+        </div></div>
+        <div class="you s"><span class="ico"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><b>O que chega para você</b>Contrato pronto. Falta só o seu ok.</span></div>
+      </div>
+    </div>
+    <p class="sim">Conversas simuladas. A sua IA é montada com as regras do seu negócio.</p>
+  </div>
+</div></section>
+
+<section id="cases" aria-labelledby="cases-title"><div class="wrap">
+  <h2 id="cases-title">Quem já colocou para funcionar</h2>
+  <p class="lead">Veja o que cada cliente contou sobre a solução no dia a dia.</p>
+  <div class="cases">
+    <article class="case">
+      <h3>Bistrô Villa Mare</h3>
+      <p class="service">Sistema de reservas</p>
+      <p class="result">A experiência começa na reserva</p>
+      <blockquote>“Os clientes clicam, conseguem se ver na mesa e já entendem toda a experiência antes mesmo de chegar.”</blockquote>
+      <details>
+        <summary aria-label="Ver conversa no WhatsApp com o Bistrô Villa Mare">Ver conversa no WhatsApp</summary>
+        <a href="/video/bistro-villa-mare.png" aria-label="Abrir captura do Bistrô Villa Mare em tamanho original">
+          <img src="/video/bistro-villa-mare.png" width="941" height="1672" loading="lazy" alt="O bistrô agradece pelo sistema de reservas e relata elogios dos clientes e indicações do restaurante.">
+        </a>
+      </details>
+    </article>
+    <article class="case">
+      <h3>Sobrado Auto Center</h3>
+      <p class="service">Orçamentos e agenda integrados</p>
+      <p class="result">Orçamentos em 10 segundos</p>
+      <blockquote>“O cliente já recebe o orçamento, aprova e já consegue agendar um horário direto, sem conflito de agenda e sem carros sobrepostos.”</blockquote>
+      <details>
+        <summary aria-label="Ver conversa no WhatsApp com o Sobrado Auto Center">Ver conversa no WhatsApp</summary>
+        <a href="/video/sobrado-auto-center.png" aria-label="Abrir captura do Sobrado Auto Center em tamanho original">
+          <img src="/video/sobrado-auto-center.png" width="841" height="1870" loading="lazy" alt="A oficina relata que o tempo de envio dos orçamentos caiu de algumas horas para 10 segundos e que o investimento já se pagou.">
+        </a>
+      </details>
+    </article>
+    <article class="case">
+      <h3>Clínica Copacabana Estética</h3>
+      <p class="service">Atendimento com IA no WhatsApp</p>
+      <p class="result">Agendamentos até de madrugada</p>
+      <blockquote>“Estamos fechando agendamentos todos os dias, até de madrugada, o que antes era bem difícil.”</blockquote>
+      <details>
+        <summary aria-label="Ver conversa no WhatsApp com a Clínica Copacabana Estética">Ver conversa no WhatsApp</summary>
+        <a href="/video/clinica-copacabana-estetica.png" aria-label="Abrir captura da Clínica Copacabana Estética em tamanho original">
+          <img src="/video/clinica-copacabana-estetica.png" width="941" height="1672" loading="lazy" alt="A clínica relata que a IA no WhatsApp reduziu a necessidade de mexer no celular e que o investimento retornou no primeiro dia.">
+        </a>
+      </details>
+    </article>
+  </div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <h2>Como a gente começa</h2>
+  <ol class="steps">
+    <li><i aria-hidden="true">1</i><div><h3>Você me chama</h3><p>Me conta o que você vende e como atende hoje. Eu te explico o que dá para automatizar.</p></div></li>
+    <li><i aria-hidden="true">2</i><div><h3>Você testa em 48h</h3><p>Eu monto o protótipo e você conversa com ele como se fosse um cliente seu.</p></div></li>
+    <li><i aria-hidden="true">3</i><div><h3>Gostou, vai para o ar</h3><p>Só aí você paga. Um atendimento simples fica pronto em 3 a 5 dias úteis.</p></div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap faq">
+  <h2>Antes de me chamar</h2>
+  <div>
+    <details><summary>Quanto custa?</summary><p>Depende do que a IA vai fazer no seu negócio. Você me conta o que precisa e eu te passo o valor antes de qualquer compromisso.</p></details>
+    <details><summary>Meu negócio é pequeno. Vale a pena?</summary><p>Se você recebe clientes pelo WhatsApp e não consegue responder todo mundo na hora, vale conversar. Se eu achar que não compensa para você, eu falo.</p></details>
+    <details><summary>E se a IA não souber responder?</summary><p>Ela reconhece o limite e passa a conversa para você ou sua equipe, com o histórico completo. O cliente não precisa repetir nada.</p></details>
+    <details><summary>Tem fidelidade?</summary><p>Não. Você não fica preso a um contrato de fidelidade.</p></details>
+  </div>
+</div></section>
+
+<section class="end" id="fim"><div class="wrap">
+  <h2>Me chama que eu te explico como.</h2>
+  <p>Aqui é o Kevyn, do vídeo. Me diz qual é o seu negócio e a gente vê o que a IA consegue assumir por você.</p>
+  <a class="btn" data-wa="final" href="https://wa.me/5511918560216"><svg aria-hidden="true"><use href="#wa"/></svg>Chamar o Kevyn</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Solvia</span><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a></div></footer>
+<div class="bar" id="bar"><a class="btn" data-wa="barra" href="https://wa.me/5511918560216"><svg aria-hidden="true"><use href="#wa"/></svg>Chamar o Kevyn</a></div>
+
+<script>
+(function(){
+  var MSG = 'Oi Kevyn, vi seu vídeo da praia e quero saber como funciona. Meu negócio é: ';
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href = 'https://wa.me/5511918560216?text=' + encodeURIComponent(MSG);
+    a.addEventListener('click', function(){ if (window.fbq) fbq('track','Contact',{content_name:a.dataset.wa}); });
+  });
+
+  var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+  panels.forEach(function(p){ p.querySelectorAll('.s').forEach(function(m,i){ m.style.setProperty('--i', i); }); });
+  function show(n, focus){
+    tabs.forEach(function(t,i){ t.setAttribute('aria-selected', i===n); t.tabIndex = i===n ? 0 : -1; });
+    panels.forEach(function(p,i){ p.classList.toggle('on', i===n); p.classList.remove('anim'); });
+    void panels[n].offsetWidth;
+    panels[n].classList.add('anim');
+    if (focus) tabs[n].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){ show(i); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key==='ArrowRight' ? 1 : e.key==='ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show((i+d+tabs.length)%tabs.length, true); }
+    });
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var once = new IntersectionObserver(function(e){ if (e[0].isIntersecting){ once.disconnect(); show(0); } }, {threshold:.15});
+  once.observe(document.querySelector('.stage'));
+
+  /* Barra fixa: some quando outro botão do WhatsApp já está na tela. */
+  var seen = {};
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ seen[e.target.dataset.wa] = e.isIntersecting; });
+    document.getElementById('bar').classList.toggle('on', !seen.topo && !seen.final);
+  });
+  document.querySelectorAll('[data-wa=topo],[data-wa=final]').forEach(function(b){ io.observe(b); });
+})();
+</script>
+</body>
+</html>
